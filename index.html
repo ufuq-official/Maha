@@ -115,7 +115,7 @@
             --safe-bottom: env(safe-area-inset-bottom);
         }
 
-        /* ===== القائمة الجانبية ===== */
+        /* القائمة الجانبية */
         .sidebar {
             position: fixed;
             top: 0;
@@ -198,7 +198,7 @@
             font-size: 1.2rem;
         }
 
-        /* ===== الهيدر ===== */
+        /* الهيدر */
         .top-bar {
             background: white;
             padding: 12px 16px;
@@ -251,6 +251,19 @@
             }
         }
 
+        .institute-name span {
+            color: var(--navy-blue);
+            font-size: 0.8rem;
+            font-weight: 300;
+            display: none;
+        }
+
+        @media (min-width: 768px) {
+            .institute-name span {
+                display: inline;
+            }
+        }
+
         .header-stats {
             margin-right: auto;
             display: flex;
@@ -270,7 +283,7 @@
             white-space: nowrap;
         }
 
-        /* ===== المحتوى الرئيسي ===== */
+        /* المحتوى الرئيسي */
         .main-content {
             padding: 16px;
             padding-bottom: max(16px, var(--safe-bottom));
@@ -281,7 +294,7 @@
             margin: 0 auto;
         }
 
-        /* ===== البطاقات ===== */
+        /* البطاقات */
         .card {
             background: white;
             border-radius: var(--radius-lg);
@@ -307,7 +320,7 @@
             font-weight: 700;
         }
 
-        /* ===== شريط البحث الرئيسي ===== */
+        /* شريط البحث */
         .search-section {
             background: linear-gradient(135deg, var(--ink-blue), var(--navy-blue));
             padding: 25px;
@@ -357,7 +370,7 @@
             transform: scale(0.95);
         }
 
-        /* ===== بطاقة الطالب المفصلة ===== */
+        /* بطاقة الطالب */
         .student-profile {
             background: linear-gradient(135deg, var(--ink-blue), var(--navy-blue));
             color: white;
@@ -444,7 +457,7 @@
             font-weight: 400;
         }
 
-        /* ===== شبكة الإحصائيات ===== */
+        /* شبكة الإحصائيات */
         .stats-grid {
             display: grid;
             grid-template-columns: repeat(2, 1fr);
@@ -497,7 +510,7 @@
             font-weight: 450;
         }
 
-        /* ===== النماذج ===== */
+        /* النماذج */
         .form-grid {
             display: grid;
             grid-template-columns: 1fr;
@@ -540,7 +553,7 @@
             outline: none;
         }
 
-        /* ===== الأزرار ===== */
+        /* الأزرار */
         .btn {
             padding: 12px 20px;
             border: none;
@@ -587,7 +600,7 @@
             color: var(--ink-blue);
         }
 
-        /* ===== أزرار الحضور ===== */
+        /* أزرار الحضور */
         .attendance-buttons {
             display: flex;
             gap: 8px;
@@ -620,7 +633,7 @@
             color: white;
         }
 
-        /* ===== الجداول ===== */
+        /* الجداول */
         .table-responsive {
             overflow-x: auto;
             -webkit-overflow-scrolling: touch;
@@ -655,7 +668,7 @@
             background: var(--gray-light);
         }
 
-        /* ===== شارات الحالة ===== */
+        /* شارات الحالة */
         .badge {
             padding: 4px 10px;
             border-radius: 30px;
@@ -683,7 +696,7 @@
             border: 1px solid var(--red);
         }
 
-        /* ===== تبويبات الطباعة ===== */
+        /* تبويبات الطباعة */
         .print-tabs {
             display: flex;
             gap: 8px;
@@ -709,7 +722,7 @@
             border-color: var(--ink-blue);
         }
 
-        /* ===== تحسينات للطباعة ===== */
+        /* تحسينات للطباعة */
         @media print {
             .no-print {
                 display: none !important;
@@ -728,7 +741,7 @@
     <div class="sidebar" id="sidebar">
         <div class="sidebar-header">
             <h2>👨‍⚕️ مشروع طبيب</h2>
-            <p class="light-text">الست مها الحسيني</p>
+            <p class="light-text">نظام إدارة الطلاب</p>
         </div>
         
         <div class="menu-item active" data-page="dashboard">
@@ -767,12 +780,12 @@
         </div>
         <div class="institute-name">
             <h2>مشروع طبيب</h2>
-            <span class="light-text">الست مها الحسيني</span>
+            <span class="light-text">التعليم الطبي المستمر</span>
         </div>
         <div class="header-stats">
             <div class="stat-badge">
                 <i class="fas fa-users" style="color: var(--ink-blue);"></i>
-                <span id="totalStudentsHeader">300</span>
+                <span id="totalStudentsHeader">0</span>
             </div>
             <div class="stat-badge">
                 <i class="fas fa-calendar" style="color: var(--green);"></i>
@@ -808,7 +821,7 @@
                     <div class="stat-icon bg-ink">
                         <i class="fas fa-users"></i>
                     </div>
-                    <div class="stat-value" id="totalStudents">300</div>
+                    <div class="stat-value" id="totalStudents">0</div>
                     <div class="stat-label">إجمالي الطلاب</div>
                 </div>
                 <div class="stat-card">
@@ -873,7 +886,7 @@
                     </div>
                 </div>
 
-                <div class="flex-row" style="display: flex; gap: 10px; margin-bottom: 20px;">
+                <div style="display: flex; gap: 10px; margin-bottom: 20px;">
                     <input type="number" id="quickStudentId" class="modern-input" placeholder="رقم الطالب الزائر..." style="flex: 1;">
                     <button class="btn btn-success" onclick="addVisitorStudent()">
                         <i class="fas fa-user-plus"></i> إضافة زائر
@@ -904,7 +917,7 @@
                         </table>
                     </div>
                     
-                    <div class="flex-row" style="display: flex; gap: 10px; margin-top: 20px; justify-content: center;">
+                    <div style="display: flex; gap: 10px; margin-top: 20px; justify-content: center;">
                         <button class="btn btn-primary" onclick="saveAttendance()">
                             <i class="fas fa-save"></i> حفظ
                         </button>
@@ -1127,7 +1140,7 @@
                                 <label>التاريخ</label>
                                 <input type="date" class="modern-input" id="printSessionDate">
                             </div>
-                            <div class="flex-row" style="display: flex; gap: 8px;">
+                            <div style="display: flex; gap: 8px;">
                                 <button class="btn btn-primary" onclick="previewSessionPrint()" style="flex: 1;">
                                     <i class="fas fa-eye"></i> معاينة
                                 </button>
@@ -1147,7 +1160,7 @@
                                 <label>اختر الامتحان</label>
                                 <select class="modern-select" id="examSelectPrint"></select>
                             </div>
-                            <div class="flex-row" style="display: flex; gap: 8px;">
+                            <div style="display: flex; gap: 8px;">
                                 <button class="btn btn-primary" onclick="previewExamPrint()" style="flex: 1;">
                                     <i class="fas fa-eye"></i> معاينة
                                 </button>
@@ -1167,7 +1180,7 @@
                                 <label>رقم الطالب</label>
                                 <input type="number" class="modern-input" id="printStudentId" placeholder="مثال: 30">
                             </div>
-                            <div class="flex-row" style="display: flex; gap: 8px;">
+                            <div style="display: flex; gap: 8px;">
                                 <button class="btn btn-primary" onclick="previewStudentPrint()" style="flex: 1;">
                                     <i class="fas fa-search"></i> بحث
                                 </button>
@@ -1222,7 +1235,7 @@
         let currentExamId = null;
         let currentEditingStudent = null;
 
-        // تهيئة البيانات
+        // تهيئة البيانات (نبدأ ببيانات تجريبية)
         function initializeData() {
             students = [];
             for(let i = 1; i <= 300; i++) {
@@ -1243,6 +1256,7 @@
             updateAllTables();
         }
 
+        // تشغيل التهيئة
         initializeData();
 
         // ===== تحديث جميع الجداول =====
@@ -1343,7 +1357,7 @@
 
             let gradesHtml = '';
             if(exams.length === 0) {
-                gradesHtml = '<tr><td colspan="5" style="text-align: center;">لا توجد امتحانات مسجلة</td></tr>';
+                gradesHtml = '<tr><td colspan="5" style="text-align: center; padding: 30px;">لا توجد امتحانات مسجلة</td></tr>';
             } else {
                 exams.forEach(exam => {
                     const grade = grades.find(g => g.studentId === studentId && g.examId === exam.id);
@@ -1359,7 +1373,7 @@
                             <td>${exam.max}</td>
                             <td>
                                 <button class="btn btn-primary" style="padding: 5px 10px;" onclick="updateGrade(${studentId}, ${exam.id}, ${exam.max})">
-                                    <i class="fas fa-save"></i>
+                                    <i class="fas fa-save"></i> حفظ
                                 </button>
                             </td>
                         </tr>
@@ -1521,6 +1535,11 @@
 
         // ===== دوال الحضور =====
         function searchSession() {
+            if(students.length === 0) {
+                alert('لا يوجد طلاب في النظام');
+                return;
+            }
+
             const day = document.getElementById('attDay').value;
             const period = document.getElementById('attPeriod').value;
             const date = document.getElementById('attDate').value;
@@ -1564,7 +1583,7 @@
             
             document.getElementById('attendanceTableBody').innerHTML = tableHtml;
             document.getElementById('presentCount').textContent = presentCount + ' حاضر';
-            document.getElementById('absentCount').textContent = (300 - presentCount) + ' غائب';
+            document.getElementById('absentCount').textContent = (students.length - presentCount) + ' غائب';
         }
 
         function markAttendance(studentId, isPresent) {
@@ -1579,6 +1598,11 @@
         }
 
         function saveAttendance() {
+            if(students.length === 0) {
+                alert('لا يوجد طلاب لحفظ حضورهم');
+                return;
+            }
+
             const day = document.getElementById('attDay').value;
             const period = document.getElementById('attPeriod').value;
             const date = document.getElementById('attDate').value;
@@ -1619,6 +1643,11 @@
         }
 
         function addVisitorStudent() {
+            if(students.length === 0) {
+                alert('لا يوجد طلاب في النظام');
+                return;
+            }
+
             const studentId = parseInt(document.getElementById('quickStudentId').value);
             if(!studentId || studentId < 1 || studentId > 300) {
                 alert('الرجاء إدخال رقم صحيح');
@@ -1649,6 +1678,11 @@
 
         // ===== دوال الامتحانات =====
         function createExam() {
+            if(students.length === 0) {
+                alert('لا يوجد طلاب في النظام');
+                return;
+            }
+
             const examType = document.getElementById('examType').value;
             const examDate = document.getElementById('examDate').value;
             const examDay = document.getElementById('examDay').value;
@@ -1737,6 +1771,11 @@
         }
 
         function previewSessionPrint() {
+            if(students.length === 0) {
+                document.getElementById('sessionPrintPreview').innerHTML = '<p style="text-align: center;">لا يوجد طلاب للعرض</p>';
+                return;
+            }
+
             const day = document.getElementById('printSessionDay').value;
             const period = document.getElementById('printSessionPeriod').value;
             const date = document.getElementById('printSessionDate').value || new Date().toISOString().split('T')[0];
@@ -1783,6 +1822,11 @@
             
             if(!exam) {
                 alert('الرجاء اختيار امتحان');
+                return;
+            }
+
+            if(students.length === 0) {
+                document.getElementById('examPrintPreview').innerHTML = '<p style="text-align: center;">لا يوجد طلاب للعرض</p>';
                 return;
             }
             
@@ -1963,6 +2007,18 @@
 
         // ===== دوال الجداول =====
         function renderGrades() {
+            if(students.length === 0) {
+                document.getElementById('gradesTableBody').innerHTML = `
+                    <tr>
+                        <td colspan="5" style="text-align: center; padding: 50px; color: #666;">
+                            <i class="fas fa-database" style="font-size: 48px; margin-bottom: 15px; display: block;"></i>
+                            لا يوجد طلاب في النظام
+                        </td>
+                    </tr>
+                `;
+                return;
+            }
+
             let html = '';
             students.forEach(student => {
                 const studentGrades = grades.filter(g => g.studentId === student.id);
@@ -1983,6 +2039,18 @@
         }
 
         function renderStudentsTable() {
+            if(students.length === 0) {
+                document.getElementById('studentsTableBody').innerHTML = `
+                    <tr>
+                        <td colspan="7" style="text-align: center; padding: 50px; color: #666;">
+                            <i class="fas fa-users-slash" style="font-size: 48px; margin-bottom: 15px; display: block;"></i>
+                            لا يوجد طلاب لعرضهم
+                        </td>
+                    </tr>
+                `;
+                return;
+            }
+
             let html = '';
             students.forEach(student => {
                 html += `
@@ -2002,6 +2070,19 @@
 
         function renderThreatened() {
             const threatened = students.filter(s => s.status === 'مهدد' || s.status === 'مفصول');
+            
+            if(threatened.length === 0) {
+                document.getElementById('threatenedTableBody').innerHTML = `
+                    <tr>
+                        <td colspan="4" style="text-align: center; padding: 50px; color: #666;">
+                            <i class="fas fa-smile" style="font-size: 48px; margin-bottom: 15px; display: block;"></i>
+                            لا يوجد طلاب مهددين أو مفصولين
+                        </td>
+                    </tr>
+                `;
+                return;
+            }
+
             let html = '';
             threatened.forEach(student => {
                 html += `
@@ -2085,46 +2166,45 @@
             reader.readAsText(file);
         }
 
+        // ===== دالة إعادة الضبط (المعدلة نهائياً) =====
         function resetAllData() {
             if(confirm('⚠ تحذير: هذا الإجراء سيقوم بمسح جميع البيانات (الطلاب، الدرجات، الحضور). هل أنت متأكد؟')) {
                 if(confirm('تأكيد نهائي: هل أنت متأكد تماماً؟ لا يمكن التراجع عن هذا الإجراء.')) {
-                    // مسح جميع المصفوفات
+                    
+                    // ✅ مسح جميع المصفوفات وجعلها فارغة تماماً
                     students = [];
                     attendance = [];
                     exams = [];
                     grades = [];
+                    
+                    // ✅ مسح البيانات المؤقتة
                     currentAttendance = {};
                     currentExamId = null;
                     currentEditingStudent = null;
                     
-                    // إعادة تهيئة البيانات
-                    for(let i = 1; i <= 300; i++) {
-                        students.push({
-                            id: i,
-                            name: `طالب ${i}`,
-                            group: ['أ', 'ب', 'ج'][i % 3],
-                            phone: '0770xxxxxxx',
-                            absences: 0,
-                            presents: 0,
-                            status: 'نشط'
-                        });
-                    }
-                    
-                    // تحديث جميع الجداول
+                    // ✅ تحديث الإحصائيات (الكل صفر)
                     updateStats();
-                    updateAllTables();
                     
-                    // إغلاق نتائج البحث إذا كانت مفتوحة
+                    // ✅ تحديث جميع الجداول (ستظهر فارغة)
+                    renderGrades();
+                    renderStudentsTable();
+                    renderThreatened();
+                    loadExamSelect();
+                    
+                    // ✅ إغلاق نتائج البحث إذا كانت مفتوحة
                     clearSearch();
                     
-                    alert('تم إعادة ضبط النظام بنجاح');
+                    // ✅ إخفاء جدول الحضور إذا كان مفتوحاً
+                    document.getElementById('attendanceTableContainer').style.display = 'none';
+                    
+                    // ✅ رسالة تأكيد
+                    alert('✅ تم مسح جميع البيانات بنجاح. النظام الآن فارغ تماماً.');
                 }
             }
         }
 
         // تهيئة
         updateDate();
-        updateAllTables();
     </script>
 </body>
 </html>
